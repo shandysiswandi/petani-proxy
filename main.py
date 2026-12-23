@@ -1497,7 +1497,7 @@ def main():
         print(f"\n{Fore.GREEN}🛡️ Menyiapkan amunisi awal untuk 24/7 Resilient Gateway...{Style.RESET_ALL}")
         initial = run_fast_harvester(max_latency_ms=args.max_latency, target_count=10, sync_db=bool(router_db))
         print(f"\n{Fore.GREEN}✓ Meluncurkan Gateway di http://127.0.0.1:8888 dengan auto-healer...{Style.RESET_ALL}\n")
-        start_proxy_server(initial, port=8888, background=False, enable_health_check=True, health_check_interval=90, min_healthy_count=5)
+        start_proxy_server(initial, host=os.environ.get("GATEWAY_HOST", "127.0.0.1"), port=8888, background=False, enable_health_check=True, health_check_interval=90, min_healthy_count=5)
         return
 
     if args.webshare is not None:
